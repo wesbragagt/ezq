@@ -1,0 +1,17 @@
+{
+  "name": "ezq",
+  "productName": "EZQ",
+  "version": "0.1.0",
+  "description": "Virtual PipeWire sinks, each with its own parametric EQ",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "src/main/main.js",
+  "desktopName": "ezq.desktop",
+  "scripts": {
+    "build": "mkdir -p build && ${CC:-cc} -O2 -Wall -Wextra -fPIC -shared -fvisibility=hidden -o build/ezq_eq.so native/ezq_eq.c -lm",
+    "start": "npm run --silent build && electron .",
+    "mcp": "npm run --silent build && node src/main/bridge.js",
+    "test": "node --test test/*.test.js"
+  }
+}
